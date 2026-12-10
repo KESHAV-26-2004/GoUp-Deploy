@@ -121,20 +121,9 @@ class Button:
         self.rect.topleft = (x, y)
         self.clicked = False
 
-    def draw(self, surface):
-        action = False
-        pos = pygame.mouse.get_pos()
-
-        if self.rect.collidepoint(pos):
-            if pygame.mouse.get_pressed()[0] == 1 and not self.clicked:
-                self.clicked = True
-                action = True
-
-        if pygame.mouse.get_pressed()[0] == 0:
-            self.clicked = False
-
+    def draw(self, surface, click_pos=None):
         surface.blit(self.image, (self.rect.x, self.rect.y))
-        return action
+        return click_pos is not None and self.rect.collidepoint(click_pos)
 
 
 def draw_b(text, font, text_col, x, y):
@@ -509,20 +498,23 @@ async def screen_splash():
 async def screen_menu():
     while True:
         window.fill((230, 250, 200))
+        click_pos = None
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return "quit"
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 return "quit"
+            if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                click_pos = event.pos
 
-        if start_button.draw(window):
+        if start_button.draw(window, click_pos):
             await asyncio.sleep(0.2)
             return "interval"
-        if options_button.draw(window):
+        if options_button.draw(window, click_pos):
             return "options"
-        if exit_button.draw(window):
+        if exit_button.draw(window, click_pos):
             return "quit"
-        if Info_button.draw(window):
+        if Info_button.draw(window, click_pos):
             return "info"
 
         window.blit(wallp_img, (150, 350))
@@ -537,6 +529,7 @@ async def screen_menu():
 async def screen_options():
     while True:
         window.fill((230, 250, 200))
+        click_pos = None
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return "quit"
@@ -549,19 +542,21 @@ async def screen_options():
                     return "audio"
                 if event.key == pygame.K_c:
                     return "character"
+            if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                click_pos = event.pos
 
         draw_b("Press A for Audio settings", font2, text_col1, 200, 400)
         draw_b("Press C for Character settings", font2, text_col1, 200, 500)
         draw_b("Press B for Background settings", font2, text_col1, 200, 600)
         draw_b("Press Esc to go Back", font2, text_col1, 200, 700)
 
-        if Audio_button.draw(window):
+        if Audio_button.draw(window, click_pos):
             return "audio"
-        if Character_button.draw(window):
+        if Character_button.draw(window, click_pos):
             return "character"
-        if Background_button.draw(window):
+        if Background_button.draw(window, click_pos):
             return "background"
-        if Back_button.draw(window):
+        if Back_button.draw(window, click_pos):
             return "menu"
 
         draw_b("GO UP", font1, text_col1, 150, 150)
@@ -574,6 +569,7 @@ async def screen_audio():
     global c
     while True:
         window.fill((230, 250, 200))
+        click_pos = None
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return "quit"
@@ -584,15 +580,17 @@ async def screen_audio():
                     c = 1
                 if event.key == pygame.K_u:
                     c = 0
+            if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                click_pos = event.pos
 
         if c == 0:
-            if On_button.draw(window):
+            if On_button.draw(window, click_pos):
                 c = 1
         else:
-            if Off_button.draw(window):
+            if Off_button.draw(window, click_pos):
                 c = 0
 
-        if back_button.draw(window):
+        if back_button.draw(window, click_pos):
             return "options"
 
         draw_b("Audio Settings", font3, text_col1, 1000, 300)
@@ -608,24 +606,27 @@ async def screen_background():
     global selected_bg
     while True:
         window.fill((230, 250, 200))
+        click_pos = None
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return "quit"
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 return "options"
+            if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                click_pos = event.pos
 
-        if back_button.draw(window):
+        if back_button.draw(window, click_pos):
             return "options"
-        if Blue_button.draw(window):
+        if Blue_button.draw(window, click_pos):
             selected_bg = "Blue"
             return "options"
-        if Yellow_button.draw(window):
+        if Yellow_button.draw(window, click_pos):
             selected_bg = "Brown"
             return "options"
-        if Green_button.draw(window):
+        if Green_button.draw(window, click_pos):
             selected_bg = "Green"
             return "options"
-        if Pink_button.draw(window):
+        if Pink_button.draw(window, click_pos):
             selected_bg = "Pink"
             return "options"
 
@@ -639,23 +640,26 @@ async def screen_character():
     global selected_character
     while True:
         window.fill((230, 250, 200))
+        click_pos = None
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return "quit"
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 return "options"
+            if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                click_pos = event.pos
 
-        if back_button.draw(window):
+        if back_button.draw(window, click_pos):
             return "options"
 
         chosen = None
-        if VIRTUAL_button.draw(window):
+        if VIRTUAL_button.draw(window, click_pos):
             chosen = "VirtualGuy"
-        elif FROG_button.draw(window):
+        elif FROG_button.draw(window, click_pos):
             chosen = "NinjaFrog"
-        elif MASK_button.draw(window):
+        elif MASK_button.draw(window, click_pos):
             chosen = "MaskDude"
-        elif PINK_button.draw(window):
+        elif PINK_button.draw(window, click_pos):
             chosen = "PinkMan"
 
         if chosen is not None:
@@ -675,13 +679,16 @@ async def screen_character():
 async def screen_info():
     while True:
         window.fill((150, 180, 255))
+        click_pos = None
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return "quit"
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 return "menu"
+            if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+                click_pos = event.pos
 
-        if back_button.draw(window):
+        if back_button.draw(window, click_pos):
             return "menu"
 
         draw_b(
