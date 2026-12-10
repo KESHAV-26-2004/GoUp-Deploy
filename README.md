@@ -8,7 +8,7 @@
 
 [![Play Online](https://img.shields.io/badge/Play_Online-GitHub_Pages-brightgreen?style=for-the-badge&logo=github)](https://keshav-26-2004.github.io/GoUp-Deploy/)
 [![Download Windows](https://img.shields.io/badge/Download-Windows_.exe-blue?style=for-the-badge&logo=windows)](https://github.com/KESHAV-26-2004/GoUp-Deploy/releases/latest/download/GO_UP.exe)
-[![Source Repo](https://img.shields.io/badge/Main_Source-go--up-orange?style=for-the-badge&logo=github)](https://github.com/KESHAV-26-2004/go-up)
+[![Source Repo](https://img.shields.io/badge/Main_Source-GOUP-orange?style=for-the-badge&logo=github)](https://github.com/KESHAV-26-2004/GOUP)
 
 </p>
 
@@ -24,7 +24,7 @@
 
 * 🌐 **Play in Browser:** [https://keshav-26-2004.github.io/GoUp-Deploy/](https://keshav-26-2004.github.io/GoUp-Deploy/)
 * 💾 **Download Windows `.exe`:** [GO_UP.exe (Latest Release)](https://github.com/KESHAV-26-2004/GoUp-Deploy/releases/latest/download/GO_UP.exe)
-* 📦 **Main Source Repository:** [KESHAV-26-2004/go-up](https://github.com/KESHAV-26-2004/go-up)
+* 📦 **Main Source Repository:** [KESHAV-26-2004/GOUP](https://github.com/KESHAV-26-2004/GOUP)
 
 ---
 
@@ -32,7 +32,7 @@
 
 **GoUp-Deploy** is the dedicated **WebAssembly (browser)** and **Windows executable (`.exe`)** distribution repository for **GO UP** — a fast-paced 2D vertical platformer originally built in Python & Pygame during my first semester of college.
 
-While [KESHAV-26-2004/go-up](https://github.com/KESHAV-26-2004/go-up) holds the original desktop codebase and demo media, this repository contains the **cross-platform deployment build** engineered to run smoothly both inside a browser and as a standalone Windows application with zero setup.
+While [KESHAV-26-2004/GOUP](https://github.com/KESHAV-26-2004/GOUP) holds the original desktop codebase and demo media, this repository contains the **cross-platform deployment build** engineered to run smoothly both inside a browser and as a standalone Windows application with zero setup.
 
 ---
 
@@ -118,4 +118,4 @@ Full-Stack Developer & AI Engineer
 
 # ⭐ Support
 
-If you enjoyed playing **GO UP**, consider giving a **star ⭐** to [KESHAV-26-2004/go-up](https://github.com/KESHAV-26-2004/go-up)!
+If you enjoyed playing **GO UP**, consider giving a **star ⭐** to [KESHAV-26-2004/GOUP](https://github.com/KESHAV-26-2004/GOUP)!
