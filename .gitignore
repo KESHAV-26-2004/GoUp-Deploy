@@ -1,0 +1,5 @@
+build/web-cache/
+build_exe/
+dist/
+__pycache__/
+*.pyc
