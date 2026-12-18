@@ -248,21 +248,95 @@ config = {
 
 </script>
 
-    <title>goup_deploy</title>
+    <title>GO UP — Play 2D Vertical Platformer Online | Keshav Verma</title>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="height=device-height, initial-scale=1.0">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
+
+    <meta name="description" content="Play GO UP online in your browser or download for Windows. A 2D vertical platformer built with Python, Pygame, and WebAssembly by Keshav Verma (Keshav), Bennett University.">
+    <meta name="keywords" content="GO UP, 2D vertical platformer, Python Pygame game, WebAssembly Pygame, Pygbag, Keshav Verma, Keshav, Bennett University, browser platformer game">
+    <meta name="author" content="Keshav Verma">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://keshav-26-2004.github.io/GoUp-Deploy/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GO UP by Keshav Verma">
+    <meta property="og:title" content="GO UP — Play 2D Vertical Platformer Online | Keshav Verma">
+    <meta property="og:description" content="Jump across procedural platforms, dodge animated fire traps, and climb to the top. Built with Python &amp; Pygame by Keshav Verma.">
+    <meta property="og:url" content="https://keshav-26-2004.github.io/GoUp-Deploy/">
+    <meta property="og:image" content="https://keshav-26-2004.github.io/GoUp-Deploy/og-preview.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GO UP — Play 2D Vertical Platformer Online | Keshav Verma">
+    <meta name="twitter:description" content="Play GO UP online in your browser or download for Windows. Built with Python, Pygame, and WebAssembly by Keshav Verma.">
+    <meta name="twitter:image" content="https://keshav-26-2004.github.io/GoUp-Deploy/og-preview.png">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VH5TMSDRDZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VH5TMSDRDZ');
+    </script>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://keshav-developer.vercel.app/#person",
+          "name": "Keshav Verma",
+          "alternateName": "Keshav",
+          "jobTitle": "Full-Stack Developer & AI Engineer",
+          "url": "https://keshav-developer.vercel.app/",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Bennett University"
+          },
+          "sameAs": [
+            "https://keshav-developer.vercel.app/",
+            "https://github.com/KESHAV-26-2004",
+            "https://www.linkedin.com/in/keshav262004",
+            "https://vannimed.vercel.app/"
+          ]
+        },
+        {
+          "@type": ["VideoGame", "WebApplication"],
+          "name": "GO UP — 2D Vertical Platformer",
+          "url": "https://keshav-26-2004.github.io/GoUp-Deploy/",
+          "image": "https://keshav-26-2004.github.io/GoUp-Deploy/og-preview.png",
+          "description": "A fast-paced 2D vertical platformer built with Python, Pygame, and WebAssembly (Pygbag) featuring animated characters, fire traps, and procedural platform generation.",
+          "applicationCategory": "Game",
+          "genre": "Platformer",
+          "operatingSystem": "Web Browser, Windows",
+          "author": { "@id": "https://keshav-developer.vercel.app/#person" },
+          "creator": { "@id": "https://keshav-developer.vercel.app/#person" },
+          "codeRepository": "https://github.com/KESHAV-26-2004/GOUP",
+          "sameAs": [
+            "https://keshav-developer.vercel.app/projects/go-up-game",
+            "https://github.com/KESHAV-26-2004/GOUP",
+            "https://github.com/KESHAV-26-2004/GoUp-Deploy"
+          ]
+        }
+      ]
+    }
+    </script>
 
     <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/pythonrc.py">
     <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/vt/xterm.js">
     <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/vt/xterm-addon-image.js">
     <link rel="prefetch" href="https://pygame-web.github.io/archives/0.9/vt/xterm-addon-image.js">
 
-
-    <link rel="icon" type="image/png" href="favicon.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 
     <style>
         #status {
@@ -303,10 +377,45 @@ config = {
         }
 
         body {
-            font-family: arial;
+            font-family: system-ui, -apple-system, Arial, sans-serif;
             margin: 0;
-            padding: none;
-            background-color:powderblue;
+            padding: 0;
+            background-color: powderblue;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .game-stage {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+        }
+
+        .seo-footer {
+            flex-shrink: 0;
+            background: #0f172a;
+            color: #cbd5e1;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 6px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 14px;
+            z-index: 20;
+        }
+
+        .seo-footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .seo-footer a:hover {
+            text-decoration: underline;
         }
 
         .topright{
@@ -347,22 +456,56 @@ config = {
 
 <body>
 
-    <div id="transfer" align=center>
-<!--        <div class="spinner" id='spinner'></div> -->
-        <div class="emscripten" id="status">Downloading...</div>
-        <div class="emscripten">
-            <progress value="0" max="100" id="progress"></progress>
+    <main class="game-stage">
+        <div id="transfer" align=center>
+            <div class="emscripten" id="status">Downloading...</div>
+            <div class="emscripten">
+                <progress value="0" max="100" id="progress"></progress>
+            </div>
         </div>
-    </div>
 
+        <canvas class="emscripten" id="canvas"
+    width="1px"
+    height="1px"
+        oncontextmenu="event.preventDefault()" tabindex=1>
+        </canvas>
 
-    <canvas class="emscripten" id="canvas"
-width="1px"
-height="1px"
-    oncontextmenu="event.preventDefault()" tabindex=1>
-    </canvas>
+        <div id=html></div>
+    </main>
 
-    <div id=html></div>
+    <footer class="seo-footer">
+        <span><strong>GO UP</strong> by <a href="https://keshav-developer.vercel.app/" rel="noopener noreferrer">Keshav Verma</a> (Bennett University)</span>
+        <a href="https://keshav-developer.vercel.app/projects/go-up-game" rel="noopener noreferrer">Case Study</a>
+        <a href="https://github.com/KESHAV-26-2004/GOUP" rel="noopener noreferrer">Source Code</a>
+        <a href="https://github.com/KESHAV-26-2004/GoUp-Deploy" rel="noopener noreferrer">Deploy Repo</a>
+        <a href="https://github.com/KESHAV-26-2004/GoUp-Deploy/releases/latest/download/GO_UP.exe" rel="noopener noreferrer">Windows .exe</a>
+        <a href="https://github.com/KESHAV-26-2004" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/keshav262004" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://vannimed.vercel.app/" rel="noopener noreferrer">VaaniMed</a>
+    </footer>
+
+    <noscript>
+        <section style="max-width:860px;margin:24px auto;padding:16px;background:#fff;color:#0f172a;border-radius:8px;">
+            <h1>GO UP — 2D Vertical Platformer Game</h1>
+            <p>
+                <strong>GO UP</strong> is a fast-paced 2D vertical platformer built with Python, Pygame, and WebAssembly (Pygbag)
+                by <a href="https://keshav-developer.vercel.app/" rel="noopener noreferrer">Keshav Verma</a> (Keshav),
+                Full-Stack Developer &amp; AI Engineer at Bennett University.
+            </p>
+            <h2>Controls &amp; Features</h2>
+            <ul>
+                <li>Move Left / Right: Arrow Keys or A / D</li>
+                <li>Jump / Double Jump: Space or W</li>
+                <li>4 Playable Characters (Ninja Frog, Virtual Guy, Mask Dude, Pink Man) &amp; 4 Background Themes</li>
+                <li>Procedural platform generation, animated fire traps, and escalating vertical speed</li>
+            </ul>
+            <p>
+                <a href="https://keshav-developer.vercel.app/projects/go-up-game" rel="noopener noreferrer">Read the Technical Case Study</a> |
+                <a href="https://github.com/KESHAV-26-2004/GOUP" rel="noopener noreferrer">View Source on GitHub</a> |
+                <a href="https://github.com/KESHAV-26-2004/GoUp-Deploy/releases/latest/download/GO_UP.exe" rel="noopener noreferrer">Download Windows .exe</a>
+            </p>
+        </section>
+    </noscript>
 
     <div id=crt  class=bottomright >
 
